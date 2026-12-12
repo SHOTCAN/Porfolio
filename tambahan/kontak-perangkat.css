@@ -1,0 +1,86 @@
+/* Ruang "Perangkat" dan potret besar di Kontak.
+   Dipasang lewat /tambahan/kontak-perangkat.js setelah halaman siap. */
+
+/* ---------- Perangkat ---------- */
+.kp-room .wrap{display:grid;gap:clamp(2rem,4.5vw,3.5rem)}
+.kp-grup{display:grid;gap:clamp(1rem,2vw,1.5rem)}
+@media (min-width:1024px){.kp-grup{grid-template-columns:minmax(0,3.2fr) minmax(0,8.8fr);align-items:start}}
+.kp-grup-kepala h3{font-family:var(--display);font-size:var(--t-h3);font-weight:420;line-height:1.1;margin:0 0 .4rem}
+.kp-grup-kepala p{margin:0;color:var(--soft);line-height:1.55;max-width:30ch}
+.kp-daftar{list-style:none;margin:0;padding:0;display:grid;gap:clamp(.6rem,1.4vw,1rem);grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:700px){.kp-daftar{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kp-grup:last-child .kp-daftar{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (min-width:700px){.kp-grup:last-child .kp-daftar{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.kp-kartu{--rx:0deg;--ry:0deg;--mx:50%;--my:50%;position:relative;isolation:isolate;overflow:hidden;cursor:default;display:grid;align-content:start;gap:.55rem;min-height:clamp(9.5rem,15vw,12.5rem);padding:clamp(.9rem,1.6vw,1.3rem);border-radius:18px;background:color-mix(in srgb,var(--embun) 78%,transparent);box-shadow:inset 0 0 0 1px var(--line),0 1px 0 #fff8;transform:perspective(700px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .5s var(--out),box-shadow .4s ease,background-color .4s ease;outline:none}
+.kp-kartu:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
+.kp-sorot{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .4s ease;background:radial-gradient(160px circle at var(--mx) var(--my),color-mix(in srgb,var(--warna) 30%,transparent),transparent 70%)}
+.kp-ikon{display:block;width:clamp(2.9rem,4.4vw,3.6rem);aspect-ratio:1;transition:transform .55s var(--out),filter .4s ease;filter:drop-shadow(0 8px 12px rgb(var(--shadow-ink)/.18))}
+.kp-ikon svg{display:block;width:100%;height:100%}
+.kp-nama{font-family:var(--display);font-weight:450;font-size:clamp(1.02rem,1.35vw,1.2rem);line-height:1.15;margin-top:auto}
+.kp-teks{font-size:.86rem;line-height:1.45;color:var(--soft);max-height:0;opacity:0;transform:translateY(6px);transition:max-height .5s var(--out),opacity .35s ease,transform .5s var(--out)}
+
+.kp-kartu:hover,.kp-kartu:focus-visible,.kp-kartu[data-buka="1"]{background:color-mix(in srgb,var(--embun) 92%,var(--warna) 8%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--warna) 45%,transparent),0 22px 34px -22px color-mix(in srgb,var(--warna) 70%,#000)}
+.kp-kartu:hover .kp-sorot,.kp-kartu:focus-visible .kp-sorot,.kp-kartu[data-buka="1"] .kp-sorot{opacity:1}
+.kp-kartu:hover .kp-ikon,.kp-kartu:focus-visible .kp-ikon,.kp-kartu[data-buka="1"] .kp-ikon{transform:translateY(-4px) scale(1.08) rotate(-4deg);filter:drop-shadow(0 14px 16px color-mix(in srgb,var(--warna) 55%,transparent))}
+.kp-kartu:hover .kp-teks,.kp-kartu:focus-visible .kp-teks,.kp-kartu[data-buka="1"] .kp-teks{max-height:6em;opacity:1;transform:none}
+@media (hover:none){.kp-kartu{cursor:pointer}}
+
+/* ikon melayang pelan, bergantian */
+.kp-room[data-gerak="1"] .kp-ikon{animation:kp-apung 5.5s ease-in-out infinite;animation-delay:calc(var(--urut) * -.8s)}
+.kp-room[data-gerak="1"] .kp-kartu:hover .kp-ikon{animation-play-state:paused}
+@keyframes kp-apung{0%,100%{translate:0 0}50%{translate:0 -3px}}
+
+/* masuk bergantian saat terlihat */
+.kp-room[data-gerak="1"]:not([data-tampil="1"]) .kp-kartu{opacity:0;transform:translateY(26px) scale(.96)}
+.kp-room[data-gerak="1"] .kp-kartu{transition:transform .5s var(--out),box-shadow .4s ease,background-color .4s ease,opacity .7s ease}
+.kp-room[data-gerak="1"][data-tampil="1"] .kp-kartu{animation:kp-masuk .9s var(--out) both;animation-delay:calc(var(--urut) * 70ms)}
+@keyframes kp-masuk{from{opacity:0;translate:0 26px;scale:.96}to{opacity:1;translate:0 0;scale:1}}
+
+/* ---------- potret di Kontak ---------- */
+@media (min-width:900px){.Kontak-module__HvkRGq__grid.kf-grid{grid-template-columns:minmax(0,4.6fr) minmax(0,4fr) minmax(0,4.2fr)}}
+.Kontak-module__HvkRGq__me.kf-me{width:min(100%,27rem);justify-self:center;display:grid;gap:.6rem;margin:0}
+@media (min-width:900px){.Kontak-module__HvkRGq__me.kf-me{justify-self:end;margin-top:clamp(-9rem,-9vw,-4rem)}}
+.kf-panggung{--px:0;--py:0;appearance:none;border:0;padding:0;background:none;font:inherit;color:inherit;cursor:pointer;position:relative;display:block;width:100%;aspect-ratio:1;border-radius:50%;-webkit-tap-highlight-color:transparent}
+.kf-panggung:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
+
+/* cincin teks yang berputar */
+.kf-cincin{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:kf-putar 28s linear infinite;pointer-events:none}
+.kf-cincin text{font-family:var(--text);font-size:10.5px;font-weight:700;letter-spacing:.12em;fill:var(--hutan)}
+
+/* cakram di belakang potret */
+.kf-cakram{position:absolute;left:12%;right:12%;bottom:4%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--lumut) 85%,#fff) 0%,var(--hutan) 62%,var(--rimba) 100%);box-shadow:0 30px 40px -26px rgb(var(--shadow-ink)/.7);transform:translate(calc(var(--px) * -10px),calc(var(--py) * -10px));transition:transform .6s var(--out),background .6s ease;overflow:hidden}
+.kf-cakram i{position:absolute;inset:0;background:repeating-radial-gradient(circle at 50% 120%,#ffffff12 0 2px,transparent 2px 14px);mix-blend-mode:screen}
+.kf-me[data-gaya="1"] .kf-cakram{background:radial-gradient(circle at 35% 30%,#f7d9a6 0%,#d0794b 60%,#7a3320 100%)}
+.kf-me[data-gaya="2"] .kf-cakram{background:radial-gradient(circle at 35% 30%,#ffffff 0%,var(--cahaya) 55%,var(--pucuk) 100%)}
+.kf-me[data-gaya="3"] .kf-cakram{background:radial-gradient(circle at 35% 30%,#f4c56b 0%,#e39a2d 60%,#a6581a 100%)}
+
+/* potret: kepala keluar dari lingkaran, badan terpotong lingkaran */
+.kf-orang{position:absolute;inset:0;pointer-events:none;-webkit-mask-image:linear-gradient(#000,#000),radial-gradient(38% 38% at 50% 58%,#000 99%,transparent 100%);mask-image:linear-gradient(#000,#000),radial-gradient(38% 38% at 50% 58%,#000 99%,transparent 100%);-webkit-mask-size:100% 41%,100% 100%;mask-size:100% 41%,100% 100%;-webkit-mask-position:0 0,0 0;mask-position:0 0,0 0;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.kf-lapis{position:absolute;left:-7%;bottom:4%;width:104%;height:auto;aspect-ratio:1157/998;object-fit:contain;object-position:50% 100%;opacity:0;transform:translate(calc(var(--px) * 16px),calc(var(--py) * 10px)) rotate(calc(var(--px) * 3deg));transform-origin:50% 100%;transition:opacity .6s var(--out),transform .6s var(--out)}
+.kf-lapis[data-on="1"]{opacity:1}
+.kf-raster{background:var(--rimba);-webkit-mask-position:50% 100%;mask-position:50% 100%;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+
+/* stiker sapaan */
+.kf-stiker{position:absolute;right:4%;top:18%;z-index:2;font-family:var(--display);font-weight:500;font-size:clamp(.95rem,1.5vw,1.25rem);padding:.45em .85em;border-radius:99px;background:var(--cahaya);color:var(--rimba);box-shadow:0 10px 18px -10px rgb(var(--shadow-ink)/.55),inset 0 0 0 1px #0000000f;rotate:9deg;transition:rotate .5s var(--out),scale .5s var(--out)}
+.kf-panggung:hover .kf-stiker{rotate:-6deg;scale:1.08}
+
+.kf-ket{display:flex;align-items:baseline;justify-content:center;gap:.6rem;font-size:var(--t-small);color:var(--soft)}
+.kf-no{font-family:var(--display);font-size:1.25rem;color:var(--fg);font-variant-numeric:tabular-nums}
+.kf-no small{font-size:.7em;color:var(--soft)}
+.kf-gaya{font-weight:600}
+
+/* muncul saat terlihat */
+.kf-me[data-gerak="1"]:not([data-tampil="1"]) .kf-cakram{transform:scale(.6);opacity:0}
+.kf-me[data-gerak="1"]:not([data-tampil="1"]) .kf-orang{opacity:0;translate:0 12%}
+.kf-me[data-gerak="1"]:not([data-tampil="1"]) .kf-stiker{scale:0}
+.kf-me[data-gerak="1"] .kf-cakram{transition:transform .9s var(--out),opacity .6s ease,background .6s ease}
+.kf-me[data-gerak="1"] .kf-orang{transition:opacity .8s ease .15s,translate 1s var(--out) .15s}
+.kf-me[data-gerak="1"] .kf-stiker{transition:rotate .5s var(--out),scale .6s var(--out) .5s}
+
+@keyframes kf-putar{to{rotate:360deg}}
+
+/* ---------- animasi mati ---------- */
+html[data-motion=off] .kf-cincin,html[data-motion=off] .kp-ikon,html[data-motion=off] .kp-kartu{animation:none}
+@media (prefers-reduced-motion:reduce){.kf-cincin,.kp-ikon,.kp-kartu{animation:none!important}.kf-lapis,.kf-cakram,.kp-kartu{transition:opacity .2s!important;transform:none!important}}
+.kf-me img{box-shadow:none;border-radius:0;max-width:none}
