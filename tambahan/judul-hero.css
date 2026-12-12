@@ -1,0 +1,7 @@
+/* Judul "Portofolio" di hero tidak boleh patah jadi dua baris di layar sempit. */
+#hero-judul > span { white-space: nowrap; }
+@media (max-width: 1023px) {
+  #hero-judul {
+    font-size: min(24rem, calc((min(100vw, var(--max) + 2 * var(--pad)) - 2 * var(--pad)) / 3.8));
+  }
+}
