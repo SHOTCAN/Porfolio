@@ -8,7 +8,7 @@
 /* ---------- panggung perangkat ---------- */
 .wb-stage{position:relative;border-radius:clamp(14px,2vw,24px);padding:clamp(1.6rem,5vw,4rem) clamp(1rem,4vw,3.5rem) clamp(2.6rem,6vw,4.75rem);background:radial-gradient(120% 90% at 30% 10%,var(--cahaya) 0%,color-mix(in srgb,var(--embun) 70%,transparent) 45%,var(--pucuk) 100%);overflow:hidden;isolation:isolate}
 .wb-stage::before{content:"";position:absolute;inset:auto -10% -35% -10%;height:60%;background:radial-gradient(50% 60% at 50% 50%,color-mix(in srgb,var(--lumut) 35%,transparent),transparent 70%);z-index:-1;pointer-events:none}
-.wb-devices{position:relative;width:min(100%,760px);margin-inline:auto;padding-right:clamp(2.5rem,9vw,7rem)}
+.wb-devices{position:relative;width:min(100%,760px);margin-inline:auto;padding-left:8%;padding-right:clamp(2.5rem,9vw,7rem)}
 
 /* laptop */
 .wb-laptop{position:relative;perspective:2200px}
@@ -77,8 +77,8 @@
 
 /* ---------- ubin di Karya ---------- */
 .wb-tile{grid-column:1/-1}
-.wb-tile .Karya-module__GemdwG__pic{aspect-ratio:16/7;background:linear-gradient(135deg,var(--pucuk),var(--embun));display:flex;align-items:center;justify-content:center;gap:3%;padding:4% 5%}
-@media (max-width:699px){.wb-tile .Karya-module__GemdwG__pic{aspect-ratio:16/9}}
+.wb-tile .Karya-module__GemdwG__pic{aspect-ratio:16/5;background:linear-gradient(135deg,var(--pucuk),var(--embun));display:flex;align-items:center;justify-content:center;gap:3%;padding:4% 5%}
+@media (max-width:699px){.wb-tile .Karya-module__GemdwG__pic{aspect-ratio:16/8}}
 .wb-tile .Karya-module__GemdwG__pic img{width:30%;height:auto;object-fit:cover;border-radius:4px;box-shadow:0 16px 26px -14px rgb(var(--shadow-ink)/.5)}
 .wb-tile .Karya-module__GemdwG__pic img:nth-child(2){width:34%;transform:translateY(-4%)}
 .wb-baru{color:var(--accent)!important}
