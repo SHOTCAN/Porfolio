@@ -38,7 +38,6 @@
     }
   ];
 
-  var JEDA = 2800; // ms per halaman
   // alamat gambar mengikuti letak file ini, jadi tetap jalan di pratinjau
   var AKAR = (function () {
     var sc = document.currentScript;
@@ -89,7 +88,7 @@
         '<div class="wb-grid">' +
           '<div class="wb-stage">' +
             '<div class="wb-devices" data-ganti="0">' +
-              '<div class="wb-laptop"><div class="wb-lid"><div class="wb-screen" data-layar="desktop"><div class="wb-track"></div><div class="wb-veil"></div></div></div><div class="wb-base"></div></div>' +
+              '<div class="wb-laptop"><div class="wb-lid"><div class="wb-screen" data-layar="desktop" data-cursor="Gulir"><div class="wb-gulir" tabindex="0" aria-label="Tampilan desktop, bisa digulir"><img src="" alt="" decoding="async" draggable="false"/></div><span class="wb-bar" aria-hidden="true"><i></i></span><span class="wb-hint" aria-hidden="true">Gulir</span><div class="wb-veil"></div></div></div><div class="wb-base"></div></div>' +
               '<div class="wb-phone"><div class="wb-phone-body"><i></i><i></i><div class="wb-screen" data-layar="hp"><div class="wb-track"></div><div class="wb-veil"></div></div></div></div>' +
             "</div>" +
             '<div class="wb-ctl">' +
@@ -137,42 +136,50 @@
     var devices = ruang.querySelector(".wb-devices");
     var layarD = ruang.querySelector('[data-layar="desktop"]');
     var layarH = ruang.querySelector('[data-layar="hp"]');
-    var trackD = layarD.querySelector(".wb-track");
+    var gulir = layarD.querySelector(".wb-gulir");
+    var jempol = layarD.querySelector(".wb-bar i");
     var trackH = layarH.querySelector(".wb-track");
     var dots = ruang.querySelector(".wb-dots");
     var hal = ruang.querySelector(".wb-hal");
     var info = ruang.querySelector(".wb-info");
     var tabs = Array.prototype.slice.call(ruang.querySelectorAll(".wb-tab"));
 
-    var aktif = 0, halaman = 0, jumlah = 1, timer = 0, terlihat = false, dipilih = false;
+    // aktif = situs yang tampil; pos = posisi gulir laptop (px, pecahan)
+    var aktif = 0, jumlah = 1, terlihat = false, dipilih = false;
+    var pos = 0, tahap = "diam", sejak = 0, lalu = 0, hover = false, tangan = 0, tujuan = null, siap = false, idxH = -1;
 
-    function isiTrack(track, x, jenis, n) {
+    function maks() { return Math.max(0, gulir.scrollHeight - gulir.clientHeight); }
+    function sekarang() { return performance.now(); }
+
+    function isiTrack(track, x, n) {
       track.innerHTML = "";
       for (var i = 1; i <= n; i++) {
         track.appendChild(el("img", {
-          src: GAMBAR + x.id + "-" + jenis + "-" + i + ".webp",
-          alt: i === 1 ? x.nama + ", tampilan " + (jenis === "d" ? "desktop" : "HP") : "",
+          src: GAMBAR + x.id + "-m-" + i + ".webp",
+          alt: i === 1 ? x.nama + ", tampilan HP" : "",
           decoding: "async",
           draggable: "false"
         }));
       }
     }
 
-    function geser(track, i, n) {
-      track.style.transform = "translateY(" + (-100 * i / n) + "%)";
-    }
-
-    function tampilkanHalaman(i, langsung) {
+    function gambar() {
+      var m = maks();
+      var p = m ? Math.min(1, Math.max(0, gulir.scrollTop / m)) : 0;
+      // batang gulir tipis di sisi kanan layar laptop
+      var rasio = gulir.scrollHeight ? gulir.clientHeight / gulir.scrollHeight : 1;
+      jempol.style.height = (rasio * 100) + "%";
+      jempol.style.transform = "translateY(" + (p * (1 / rasio - 1) * 100) + "%)";
+      // HP ikut berganti halaman mengikuti laptop
       var x = SITUS[aktif];
-      halaman = i;
-      [layarD, layarH].forEach(function (l) { l.dataset.pindah = langsung ? "tanpa" : ""; });
-      geser(trackD, Math.min(i, x.desktop - 1), x.desktop);
-      // HP sedikit terlambat supaya terasa seperti dua perangkat terpisah
-      var tunda = langsung || !gerak ? 0 : 260;
-      setTimeout(function () { geser(trackH, Math.min(i, x.hp - 1), x.hp); }, tunda);
-      hal.textContent = (i + 1) + " / " + jumlah;
+      var i = Math.round(p * (x.hp - 1));
+      if (i !== idxH) {
+        idxH = i;
+        trackH.style.transform = "translateY(" + (-100 * i / x.hp) + "%)";
+        hal.textContent = (i + 1) + " / " + jumlah;
+      }
       Array.prototype.forEach.call(dots.children, function (d, k) {
-        d.dataset.isi = k < i ? "1" : k === i ? "1" : "0";
+        d.style.setProperty("--isi", Math.min(1, Math.max(0, p * jumlah - k)).toFixed(3));
       });
     }
 
@@ -185,23 +192,38 @@
       info.setAttribute("aria-labelledby", "wb-tab-" + x.id);
     }
 
+    function keAtas() {
+      pos = 0; gulir.scrollTop = 0; tujuan = null;
+      tahap = "awal"; sejak = sekarang();
+      gambar();
+    }
+
     function pilihSitus(i, awal) {
       aktif = i;
       var x = SITUS[i];
-      jumlah = Math.max(x.desktop, x.hp);
+      jumlah = x.hp;
       tabs.forEach(function (t, k) {
         t.setAttribute("aria-selected", String(k === i));
         t.tabIndex = k === i ? 0 : -1;
       });
       function ganti() {
-        isiTrack(trackD, x, "d", x.desktop);
-        isiTrack(trackH, x, "m", x.hp);
+        siap = false;
+        var img = gulir.querySelector("img");
+        img.onload = function () { siap = true; keAtas(); };
+        img.alt = x.nama + ", satu halaman penuh versi desktop";
+        img.src = GAMBAR + x.id + "-full.webp";
+        if (img.complete && img.naturalHeight) { siap = true; }
+        layarH.dataset.pindah = "tanpa";
+        isiTrack(trackH, x, x.hp);
+        idxH = -1;
         dots.innerHTML = "";
         for (var k = 0; k < jumlah; k++) dots.appendChild(document.createElement("span"));
         isiInfo(x);
-        tampilkanHalaman(0, true);
+        keAtas();
+        requestAnimationFrame(function () { layarH.dataset.pindah = ""; });
       }
       if (awal || !gerak) { ganti(); return; }
+      tahap = "ganti";
       devices.dataset.ganti = "1";
       info.dataset.ganti = "1";
       setTimeout(function () {
@@ -213,40 +235,83 @@
       }, 380);
     }
 
-    function maju() {
-      if (halaman + 1 < jumlah) { tampilkanHalaman(halaman + 1); return; }
-      if (!dipilih) { pilihSitus((aktif + 1) % SITUS.length); return; }
-      // kembali ke atas halaman yang sama
-      devices.dataset.ganti = "1";
-      setTimeout(function () {
-        tampilkanHalaman(0, true);
-        requestAnimationFrame(function () { devices.dataset.ganti = "0"; });
-      }, 380);
-    }
-
-    function mundur() {
-      if (halaman > 0) tampilkanHalaman(halaman - 1);
-      else {
-        var p = (aktif - 1 + SITUS.length) % SITUS.length;
-        pilihSitus(p);
-        var x = SITUS[p];
-        setTimeout(function () { tampilkanHalaman(Math.max(x.desktop, x.hp) - 1, true); }, gerak ? 400 : 0);
+    function situsBerikut() {
+      if (dipilih) {
+        // situs pilihan pengunjung: ulang dari atas
+        tahap = "ganti";
+        devices.dataset.ganti = "1";
+        setTimeout(function () {
+          keAtas();
+          requestAnimationFrame(function () { devices.dataset.ganti = "0"; });
+        }, 380);
+      } else {
+        pilihSitus((aktif + 1) % SITUS.length);
       }
     }
 
-    function jalan() {
-      clearInterval(timer);
-      if (!gerak || !terlihat || document.hidden) return;
-      timer = setInterval(maju, JEDA);
+    // tombol: lompat satu layar dengan gulir halus
+    function lompat(arah) {
+      dipilih = true;
+      var m = maks();
+      if (arah > 0 && gulir.scrollTop >= m - 2) { pilihSitus((aktif + 1) % SITUS.length); return; }
+      if (arah < 0 && gulir.scrollTop <= 2) { pilihSitus((aktif - 1 + SITUS.length) % SITUS.length); return; }
+      tujuan = Math.min(m, Math.max(0, gulir.scrollTop + arah * gulir.clientHeight * 0.85));
+      pos = gulir.scrollTop;
+      tahap = "jalan"; sejak = sekarang() - 1000;
     }
 
-    function ulangJam() { clearInterval(timer); jalan(); }
+    function putar(t) {
+      requestAnimationFrame(putar);
+      var dt = Math.min(0.05, (t - (lalu || t)) / 1000);
+      lalu = t;
+      if (!terlihat || document.hidden || tahap === "ganti") return;
+      var tunggu = hover || t < tangan;
+      if (tujuan !== null) {
+        // gerak tombol: mendekat dengan halus, tetap jalan walau kursor di atas layar
+        pos += (tujuan - pos) * Math.min(1, dt * 7);
+        if (Math.abs(tujuan - pos) < 0.6) { pos = tujuan; tujuan = null; sejak = t; }
+        gulir.scrollTop = pos;
+        gambar();
+        return;
+      }
+      if (!gerak || tunggu || !siap) {
+        pos = gulir.scrollTop; sejak = t;
+        if (tahap !== "awal") tahap = pos >= maks() - 1 ? "akhir" : "jalan";
+        return;
+      }
+      var m = maks();
+      if (tahap === "awal") {
+        if (t - sejak > 1300) { tahap = "jalan"; sejak = t; }
+        return;
+      }
+      if (tahap === "akhir") {
+        if (t - sejak > 1700) situsBerikut();
+        return;
+      }
+      // kecepatan mengikuti tinggi layar; pelan di awal dan menjelang dasar
+      var h = gulir.clientHeight;
+      var v = h * 0.36;
+      var naik = Math.min(1, (t - sejak) / 900);
+      var sisa = m - pos;
+      var rem = Math.max(0.12, Math.min(1, sisa / (h * 0.7)));
+      pos = Math.min(m, pos + v * naik * rem * dt);
+      gulir.scrollTop = pos;
+      if (pos >= m - 0.5) { tahap = "akhir"; sejak = t; }
+      gambar();
+    }
+
+    gulir.addEventListener("scroll", function () { if (tujuan === null && (hover || sekarang() < tangan)) pos = gulir.scrollTop; gambar(); }, { passive: true });
+    ["wheel", "touchstart", "pointerdown"].forEach(function (n) {
+      gulir.addEventListener(n, function () { tangan = sekarang() + 2600; tujuan = null; dipilih = true; }, { passive: true });
+    });
+    gulir.addEventListener("keydown", function () { tangan = sekarang() + 2600; tujuan = null; });
+    layarD.addEventListener("mouseenter", function () { hover = true; layarD.dataset.tangan = "1"; });
+    layarD.addEventListener("mouseleave", function () { hover = false; layarD.dataset.tangan = "0"; tangan = sekarang() + 600; });
 
     tabs.forEach(function (t, k) {
       t.addEventListener("click", function () {
         dipilih = true;
         if (k !== aktif) pilihSitus(k);
-        ulangJam();
       });
       t.addEventListener("keydown", function (e) {
         var arah = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
@@ -257,21 +322,18 @@
         tabs[n].click();
       });
     });
-    ruang.querySelector('[data-aksi="maju"]').addEventListener("click", function () { dipilih = true; maju(); ulangJam(); });
-    ruang.querySelector('[data-aksi="mundur"]').addEventListener("click", function () { dipilih = true; mundur(); ulangJam(); });
-    [layarD, layarH].forEach(function (l) {
-      l.addEventListener("click", function () { dipilih = true; maju(); ulangJam(); });
-    });
-    devices.addEventListener("mouseenter", function () { clearInterval(timer); });
-    devices.addEventListener("mouseleave", jalan);
-    document.addEventListener("visibilitychange", jalan);
+    ruang.querySelector('[data-aksi="maju"]').addEventListener("click", function () { lompat(1); });
+    ruang.querySelector('[data-aksi="mundur"]').addEventListener("click", function () { lompat(-1); });
+    layarH.addEventListener("click", function () { lompat(1); });
+    window.addEventListener("resize", gambar);
 
     pilihSitus(0, true);
+    requestAnimationFrame(putar);
 
     // muat gambar situs lain diam-diam setelah yang pertama tampil
     setTimeout(function () {
       SITUS.slice(1).forEach(function (x) {
-        for (var i = 1; i <= x.desktop; i++) new Image().src = GAMBAR + x.id + "-d-" + i + ".webp";
+        new Image().src = GAMBAR + x.id + "-full.webp";
         for (var j = 1; j <= x.hp; j++) new Image().src = GAMBAR + x.id + "-m-" + j + ".webp";
       });
     }, 4000);
@@ -281,13 +343,11 @@
         entri.forEach(function (e) {
           terlihat = e.isIntersecting;
           if (terlihat) ruang.dataset.tampil = "1";
-          jalan();
         });
       }, { threshold: 0.25 }).observe(ruang.querySelector(".wb-stage"));
     } else {
       ruang.dataset.tampil = "1";
       terlihat = true;
-      jalan();
     }
   }
 
