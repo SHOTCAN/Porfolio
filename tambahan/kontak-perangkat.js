@@ -90,7 +90,7 @@
         '<header class="SectionHead-module__2X-kyG__head">' + judulRuang(["Perangkat"], "perangkat-judul") +
           '<div class="SectionHead-module__2X-kyG__side">' +
             '<p class="SectionHead-module__2X-kyG__jenis">Aplikasi yang saya kuasai</p>' +
-            '<p class="lede">Alat yang saya pakai setiap hari. Arahkan kursor ke salah satunya untuk melihat apa yang saya kerjakan dengannya.</p>' +
+            '<p class="lede">Alat yang saya pakai setiap hari, dan apa yang saya kerjakan dengannya.</p>' +
           "</div>" +
         "</header>" +
         KELOMPOK.map(function (k) {

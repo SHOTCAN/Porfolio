@@ -17,13 +17,13 @@
 .kp-sorot{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .4s ease;background:radial-gradient(160px circle at var(--mx) var(--my),color-mix(in srgb,var(--warna) 30%,transparent),transparent 70%)}
 .kp-ikon{display:block;width:clamp(2.9rem,4.4vw,3.6rem);aspect-ratio:1;transition:transform .55s var(--out),filter .4s ease;filter:drop-shadow(0 8px 12px rgb(var(--shadow-ink)/.18))}
 .kp-ikon svg{display:block;width:100%;height:100%}
-.kp-nama{font-family:var(--display);font-weight:450;font-size:clamp(1.02rem,1.35vw,1.2rem);line-height:1.15;margin-top:auto}
-.kp-teks{font-size:.86rem;line-height:1.45;color:var(--soft);max-height:0;opacity:0;transform:translateY(6px);transition:max-height .5s var(--out),opacity .35s ease,transform .5s var(--out)}
+.kp-nama{font-family:var(--display);font-weight:450;font-size:clamp(1.02rem,1.35vw,1.2rem);line-height:1.15;margin-top:.35rem}
+.kp-teks{font-size:.86rem;line-height:1.45;color:var(--soft);transition:color .35s ease}
 
 .kp-kartu:hover,.kp-kartu:focus-visible,.kp-kartu[data-buka="1"]{background:color-mix(in srgb,var(--embun) 92%,var(--warna) 8%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--warna) 45%,transparent),0 22px 34px -22px color-mix(in srgb,var(--warna) 70%,#000)}
 .kp-kartu:hover .kp-sorot,.kp-kartu:focus-visible .kp-sorot,.kp-kartu[data-buka="1"] .kp-sorot{opacity:1}
 .kp-kartu:hover .kp-ikon,.kp-kartu:focus-visible .kp-ikon,.kp-kartu[data-buka="1"] .kp-ikon{transform:translateY(-4px) scale(1.08) rotate(-4deg);filter:drop-shadow(0 14px 16px color-mix(in srgb,var(--warna) 55%,transparent))}
-.kp-kartu:hover .kp-teks,.kp-kartu:focus-visible .kp-teks,.kp-kartu[data-buka="1"] .kp-teks{max-height:6em;opacity:1;transform:none}
+.kp-kartu:hover .kp-teks,.kp-kartu:focus-visible .kp-teks,.kp-kartu[data-buka="1"] .kp-teks{color:var(--fg)}
 @media (hover:none){.kp-kartu{cursor:pointer}}
 
 /* ikon melayang pelan, bergantian */
@@ -43,7 +43,7 @@
 @media (min-width:900px){.Kontak-module__HvkRGq__me.kf-me{justify-self:end;margin-top:clamp(-9rem,-9vw,-4rem)}}
 /* layar lebar: potret besar di kanan, bawahnya sejajar tombol kontak, naik ke samping "Halo." */
 @media (min-width:1100px){
-.Kontak-module__HvkRGq__grid.kf-grid{position:relative;grid-template-columns:minmax(0,6fr) minmax(0,4.5fr) minmax(0,1.5fr)}
+.Kontak-module__HvkRGq__grid.kf-grid{position:relative;grid-template-columns:minmax(0,4.2fr) minmax(0,4.4fr) minmax(0,3.4fr)}
 .Kontak-module__HvkRGq__me.kf-me{position:absolute;right:0;bottom:0;width:clamp(20rem,33vw,31rem);margin:0;pointer-events:none}
 .kf-me .kf-panggung{pointer-events:auto}
 }
