@@ -1,5 +1,6 @@
 /* Dua tambahan untuk portofolio Baldy:
-   1. Ruang "Perangkat": aplikasi yang dikuasai, dengan ikon yang bereaksi ke kursor.
+   1. Ruang "Perangkat": aplikasi yang dikuasai, dengan logo yang bereaksi ke kursor,
+      juga ditautkan dari menu dan dari daftar ruang di bagian Kontak.
    2. Foto di bagian Kontak diganti potret dari bagian Profil, lebih besar,
       dengan cincin teks dan empat gaya cetak yang bergantian.
    Halaman ini hasil build Next.js, jadi keduanya dipasang setelah React selesai
@@ -19,48 +20,33 @@
     return !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }
 
-  /* ---------------- ikon (digambar ulang sederhana, bukan berkas resmi) ---------------- */
-  function kotakAdobe(huruf, latar, warna) {
-    return '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="13" fill="' + latar + '"/>' +
-      '<rect x="2.75" y="2.75" width="58.5" height="58.5" rx="12.3" fill="none" stroke="' + warna + '" stroke-width="1.5"/>' +
-      '<text x="32" y="42" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="27" font-weight="700" fill="' + warna + '">' + huruf + "</text></svg>";
+  /* ---------------- ikon: logo resmi tiap aplikasi ----------------
+     Berkas di img/perangkat/. Logo Adobe, Claude dan ChatGPT diambil dari koleksi
+     logo CC0 (gilbarbara/logos, lewat @iconify-json/logos); logo AI diletakkan di
+     ubin berwarna agar sejajar dengan ubin Adobe. Bentuk logo Gemini dari Simple
+     Icons (CC0) dengan gradasi warna Gemini. Semua merek milik pemiliknya masing-masing. */
+  function logo(berkas) {
+    return '<img src="' + IMG + "perangkat/" + berkas + '.svg" alt="" width="256" height="250" loading="lazy" decoding="async" draggable="false"/>';
   }
-  var CLAUDE = (function () {
-    var s = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="13" fill="#F4EFE6"/><g fill="#D97757" transform="translate(32 32)">';
-    var n = 12;
-    for (var i = 0; i < n; i++) {
-      var p = i % 2 ? 15 : 20;
-      s += '<rect x="-2.3" y="-' + p + '" width="4.6" height="' + p + '" rx="2.3" transform="rotate(' + (i * 360 / n + (i % 3) * 4) + ')"/>';
-    }
-    return s + '<circle r="4.5"/></g></svg>';
-  })();
-  var CHATGPT = (function () {
-    var s = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="13" fill="#0D0D0D"/><g fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round" transform="translate(32 32)">';
-    for (var i = 0; i < 6; i++) {
-      s += '<path d="M-5.5 -15.5 a8 8 0 0 1 14 3.5 v11" transform="rotate(' + (i * 60) + ')"/>';
-    }
-    return s + "</g></svg>";
-  })();
-  var GEMINI = '<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="kp-gem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4C8DF6"/><stop offset=".55" stop-color="#7B6CF0"/><stop offset="1" stop-color="#D96CA8"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="13" fill="#F3F6FC"/><path fill="url(#kp-gem)" d="M32 10c1.6 11.3 10.7 20.4 22 22-11.3 1.6-20.4 10.7-22 22-1.6-11.3-10.7-20.4-22-22 11.3-1.6 20.4-10.7 22-22z"/></svg>';
 
   var KELOMPOK = [
     {
       judul: "Adobe Creative Cloud",
       ket: "Alat utama untuk desain, dari vektor sampai cetak.",
       isi: [
-        { nama: "Illustrator", ikon: kotakAdobe("Ai", "#330000", "#FF9A00"), warna: "#FF9A00", teks: "Logo, ilustrasi vektor, dan desain kemasan." },
-        { nama: "Photoshop", ikon: kotakAdobe("Ps", "#001E36", "#31A8FF"), warna: "#31A8FF", teks: "Retus foto, komposit, dan materi kampanye gerai." },
-        { nama: "After Effects", ikon: kotakAdobe("Ae", "#00005B", "#9999FF"), warna: "#9999FF", teks: "Motion graphic dan animasi pendek." },
-        { nama: "InDesign", ikon: kotakAdobe("Id", "#49021F", "#FF3366"), warna: "#FF3366", teks: "Tata letak cetak, seperti company profile 16 halaman." }
+        { nama: "Illustrator", ikon: logo("illustrator"), warna: "#FF9A00", teks: "Logo, ilustrasi vektor, dan desain kemasan." },
+        { nama: "Photoshop", ikon: logo("photoshop"), warna: "#31A8FF", teks: "Retus foto, komposit, dan materi kampanye gerai." },
+        { nama: "After Effects", ikon: logo("after-effects"), warna: "#9999FF", teks: "Motion graphic dan animasi pendek." },
+        { nama: "InDesign", ikon: logo("indesign"), warna: "#FF3366", teks: "Tata letak cetak, seperti company profile 16 halaman." }
       ]
     },
     {
       judul: "Kecerdasan buatan",
       ket: "Rekan kerja untuk riset, menulis, dan membuat alat sendiri.",
       isi: [
-        { nama: "Claude", ikon: CLAUDE, warna: "#D97757", teks: "Menulis, riset, dan membuat kode untuk alat produksi." },
-        { nama: "ChatGPT", ikon: CHATGPT, warna: "#10A37F", teks: "Mencari ide dan menyusun teks dengan cepat." },
-        { nama: "Gemini", ikon: GEMINI, warna: "#7B6CF0", teks: "Riset dan eksplorasi ide visual." }
+        { nama: "Claude", ikon: logo("claude"), warna: "#D97757", teks: "Menulis, riset, dan membuat kode untuk alat produksi." },
+        { nama: "ChatGPT", ikon: logo("chatgpt"), warna: "#10A37F", teks: "Mencari ide dan menyusun teks dengan cepat." },
+        { nama: "Gemini", ikon: logo("gemini"), warna: "#7B6CF0", teks: "Riset dan eksplorasi ide visual." }
       ]
     }
   ];
@@ -222,6 +208,36 @@
     } else { fig.dataset.tampil = "1"; terlihat = true; jalan(); }
   }
 
+  /* ---------------- Perangkat di menu dan di daftar ruang Kontak ---------------- */
+  function pasangMenu() {
+    var panel = document.getElementById("menu-ruang");
+    var kontakMenu = panel && panel.querySelector('nav a[href="#kontak"]');
+    if (kontakMenu && !panel.querySelector('a[href="#perangkat"]')) {
+      var liKontak = kontakMenu.parentNode;
+      var thumbLama = kontakMenu.querySelector("span[aria-hidden]");
+      var labelLama = kontakMenu.querySelector("span:not([aria-hidden])");
+      var li = document.createElement("li");
+      li.setAttribute("data-tambahan", "perangkat");
+      li.innerHTML = '<a href="#perangkat">' +
+        '<span class="' + (thumbLama ? thumbLama.className : "") + '" aria-hidden="true">' +
+          '<img src="' + IMG + 'perangkat/photoshop.svg" alt="" loading="lazy" decoding="async"/></span>' +
+        '<span class="' + (labelLama ? labelLama.className : "") + '">Perangkat</span></a>';
+      li.firstChild.addEventListener("click", function () {
+        // tutup panel menu seperti tautan bawaan
+        var tombol = document.querySelector('button[aria-controls="menu-ruang"]');
+        if (tombol && tombol.getAttribute("aria-expanded") === "true") tombol.click();
+      });
+      liKontak.parentNode.insertBefore(li, liKontak);
+    }
+    var kaki = document.querySelector('#kontak footer nav ul');
+    if (kaki && !kaki.querySelector('a[href="#perangkat"]')) {
+      var li2 = document.createElement("li");
+      li2.setAttribute("data-tambahan", "perangkat");
+      li2.innerHTML = '<a href="#perangkat">Perangkat</a>';
+      kaki.appendChild(li2);
+    }
+  }
+
   /* ---------------- pasang setelah React siap ---------------- */
   function pasang() {
     var main = document.getElementById("isi") || document.querySelector("main");
@@ -233,6 +249,7 @@
       else main.appendChild(s);
       hidupkanPerangkat(s);
     }
+    pasangMenu();
     pasangFoto();
   }
 
@@ -257,14 +274,18 @@
     var main = document.getElementById("isi") || document.querySelector("main");
     if (!main || !("MutationObserver" in window)) return;
     var ulang = 0;
-    new MutationObserver(function () {
+    var ob = new MutationObserver(function () {
       if (ulang > 5) return;
       var fig = document.querySelector("#kontak figure");
-      if (!document.getElementById("perangkat") || (fig && fig.dataset.tambahan !== "foto")) {
+      var menuHilang = document.querySelector('#menu-ruang a[href="#kontak"]') && !document.querySelector('#menu-ruang a[href="#perangkat"]');
+      if (!document.getElementById("perangkat") || (fig && fig.dataset.tambahan !== "foto") || menuHilang) {
         ulang++;
         setTimeout(pasang, 50);
       }
-    }).observe(main, { childList: true, subtree: true });
+    });
+    ob.observe(main, { childList: true, subtree: true });
+    var panel = document.getElementById("menu-ruang");
+    if (panel) ob.observe(panel, { childList: true, subtree: true });
   }
 
   function mulai() { tungguReact(function () { pasang(); jaga(); }); }
